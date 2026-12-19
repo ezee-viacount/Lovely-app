@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a8142b">
+  <title>Lovely ❤️</title>
+  <style>
+    :root{--red:#a8142b;--red2:#d52b48;--cream:#fff8ef;--ink:#32151c;--muted:#8b6b70;--card:#fffdf9;--line:#f0dce0;--pink:#fbe8ec;--shadow:0 12px 34px #5a10201a}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff8ef,#fbe8ec);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .wrap{max-width:1050px;margin:auto;padding:22px 18px 90px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--red);font-size:1.45rem;letter-spacing:-.04em}.brand img{width:42px;height:42px;object-fit:cover;border-radius:13px}
+    .pill{border:1px solid var(--line);background:#fff9;padding:8px 12px;border-radius:99px;color:var(--muted);font-size:.85rem}
+    .hero{background:var(--card);border:1px solid #f4dfe2;border-radius:28px;padding:clamp(22px,5vw,44px);box-shadow:var(--shadow);text-align:center;max-width:650px;margin:6vh auto 0}
+    .hero .heart{font-size:3rem}.hero h1{font-size:clamp(2.2rem,8vw,3.6rem);line-height:1;margin:10px 0;color:var(--red);letter-spacing:-.06em}.sub{color:var(--muted);margin:0 auto 24px;max-width:420px}
+    .actions{display:grid;gap:12px;max-width:380px;margin:24px auto 0}.btn{border:0;border-radius:15px;padding:14px 18px;font-weight:750;background:var(--red);color:white;box-shadow:0 6px 15px #a8142b26}.btn.alt{background:var(--pink);color:var(--red);box-shadow:none;border:1px solid #f2d2d9}.btn.ghost{background:white;color:var(--red);border:1px solid var(--line);box-shadow:none}
+    .hint{font-size:.82rem;color:var(--muted);margin-top:18px}
+    .dashboard{display:none}.welcome{background:var(--red);color:#fff;border-radius:25px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.welcome:after{content:"♥";position:absolute;font-size:150px;right:18px;top:-45px;color:#ffffff18}.welcome h1{margin:0;font-size:2rem}.welcome p{margin:5px 0 0;color:#ffe3e8}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat,.tile{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:0 5px 18px #5a10200b}.stat strong{display:block;color:var(--red);font-size:1.3rem}.stat span{font-size:.8rem;color:var(--muted)}
+    .section-title{margin:26px 2px 12px;font-size:1.12rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{min-height:120px;text-align:left;color:var(--ink);transition:.15s}.tile:active{transform:scale(.98)}.tile .emoji{font-size:1.65rem;display:block;margin-bottom:8px}.tile b{display:block}.tile small{color:var(--muted)}
+    .toolbar{display:flex;gap:8px;align-items:center}.toolbar button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 11px;color:var(--red)}
+    .modal{display:none;position:fixed;inset:0;background:#23091088;z-index:5;padding:18px;align-items:center;justify-content:center}.modal.show{display:flex}.dialog{background:var(--cream);width:min(100%,520px);max-height:85vh;overflow:auto;border-radius:24px;padding:22px;box-shadow:var(--shadow)}.dialog h2{margin:0 0 14px;color:var(--red)}.dialog input,.dialog textarea,.dialog select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;margin:6px 0 12px;color:var(--ink)}.dialog textarea{min-height:90px;resize:vertical}.close{float:right;border:0;background:var(--pink);color:var(--red);border-radius:50%;width:34px;height:34px}
+    .item{background:white;border:1px solid var(--line);padding:12px;border-radius:13px;margin:8px 0}.item small{color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:30px}
+    .memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.memory button{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--pink);font-size:1.5rem}
+    .dark{--cream:#1b1115;--ink:#fff0f2;--muted:#c6aab0;--card:#2a1a20;--line:#53313c;--pink:#48232e;background:#160e12;color:var(--ink)}.dark .dialog,.dark input,.dark textarea,.dark select,.dark .item{background:#2a1a20;color:var(--ink)}
+    @media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.stats{gap:8px}.stat{padding:12px}.wrap{padding:15px 13px 70px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><div class="brand"><span>♥</span> Lovely</div><div class="toolbar"><span class="pill" id="connection">Modo de vista previa</span><button onclick="toggleTheme()" aria-label="Cambiar tema">☾</button></div></header>
+    <section class="hero" id="entry">
+      <div class="heart">❤️</div><h1>Lovely</h1><p class="sub">Un pequeño mundo, hecho para ustedes dos.</p>
+      <div class="actions"><button class="btn" onclick="showAuth('create')">❤️ Crear nuestra cuenta</button><button class="btn alt" onclick="showAuth('join')">💌 Unirme con un código</button></div>
+      <p class="hint">Un espacio privado para guardar su historia.</p>
+    </section>
+    <section class="dashboard" id="app">
+      <div class="welcome"><h1>Hola, <span id="userName">ustedes</span> ❤️</h1><p>Este es su rinconcito en el mundo.</p></div>
+      <div class="stats">
+        <div class="stat"><strong id="days">—</strong><span>días juntos</span></div>
+        <div class="stat"><strong id="mood">💗</strong><span>cómo se sienten</span></div>
+        <div class="stat"><strong id="notesCount">0</strong><span>notitas</span></div>
+      </div>
+      <h2 class="section-title">Su mundo</h2>
+      <div class="grid">
+        <button class="tile" onclick="openFeature('notes')"><span class="emoji">💌</span><b>Notas de amor</b><small>Mensajes y reacciones</small></button>
+        <button class="tile" onclick="openFeature('dates')"><span class="emoji">📅</span><b>Fechas especiales</b><small>Aniversarios y recuerdos</small></button>
+        <button class="tile" onclick="openFeature('dreams')"><span class="emoji">✨</span><b>Planes y sueños</b><small>Lo que quieren vivir</small></button>
+        <button class="tile" onclick="openFeature('random')"><span class="emoji">🎲</span><b>¿Qué hacemos?</b><small>Elegir un plan al azar</small></button>
+        <button class="tile" onclick="openFeature('memory')"><span class="emoji">🧩</span><b>Juego de memoria</b><small>Un desafío para dos</small></button>
+        <button class="tile" onclick="openFeature('moods')"><span class="emoji">🌷</span><b>Estado de ánimo</b><small>Cómo está cada uno</small></button>
+        <button class="tile" onclick="openFeature('hugs')"><span class="emoji">🤗</span><b>Un abrazo</b><small>Mandar cariño</small></button>
+        <button class="tile" onclick="openFeature('question')"><span class="emoji">💭</span><b>Pregunta diaria</b><small>Conocerse más</small></button>
+        <button class="tile" onclick="openFeature('album')"><span class="emoji">🔗</span><b>Álbum de recuerdos</b><small>Guardar enlaces</small></button>
+        <button class="tile" onclick="openFeature('capsule')"><span class="emoji">⏳</span><b>Cápsula del tiempo</b><small>Para abrir más adelante</small></button>
+        <button class="tile" onclick="openFeature('invite')"><span class="emoji">💑</span><b>Nuestra invitación</b><small>Compartir el código</small></button>
+        <button class="tile" onclick="openFeature('settings')"><span class="emoji">🎨</span><b>Personalizar</b><small>Colores y preferencias</small></button>
+      </div>
+      <p class="footer">Hecho con amor · Lovely ❤️</p>
+    </section>
+  </main>
+  <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()">✕</button><div id="modalBody"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let mode='create', current='notes', notes=JSON.parse(localStorage.getItem('lovely_notes')||'[]'), plans=JSON.parse(localStorage.getItem('lovely_plans')||'[]'), startDate=localStorage.getItem('lovely_start')||'', name=localStorage.getItem('lovely_name')||'ustedes';
+function save(){localStorage.setItem('lovely_notes',JSON.stringify(notes));localStorage.setItem('lovely_plans',JSON.stringify(plans));}
+function showAuth(m){mode=m;openModal(`<h2>${m==='create'?'Crear nuestra cuenta ❤️':'Unirme con un código 💌'}</h2><label>${m==='create'?'Tu nombre':'Tu nombre'}</label><input id="nameInput" placeholder="Cómo te llamás"><label>${m==='create'?'Correo electrónico':'Correo electrónico'}</label><input id="emailInput" type="email" placeholder="nombre@correo.com"><label>Contraseña</label><input id="passInput" type="password" placeholder="Mínimo 6 caracteres">${m==='join'?'<label>Código de invitación</label><input id="codeInput" placeholder="Código de tu pareja">':''}<button class="btn" style="width:100%" onclick="enterPreview()">Continuar</button><p class="hint">Vista previa: el registro real se conectará con Firebase en el siguiente paso.</p>`)}
+function enterPreview(){const n=$('nameInput').value.trim();if(!n){alert('Escribí tu nombre para continuar.');return}name=n;localStorage.setItem('lovely_name',name);$('userName').textContent=name;$('entry').style.display='none';$('app').style.display='block';closeModal();updateStats()}
+function openModal(content){$('modalBody').innerHTML=content;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+function updateStats(){$('notesCount').textContent=notes.length;if(startDate){$('days').textContent=Math.max(0,Math.floor((Date.now()-new Date(startDate+'T00:00:00'))/86400000))}else $('days').textContent='—'}
+function openFeature(f){current=f;const titles={notes:'Notas de amor 💌',dates:'Fechas especiales 📅',dreams:'Planes y sueños ✨',random:'¿Qué hacemos? 🎲',memory:'Juego de memoria 🧩',moods:'Estado de ánimo 🌷',hugs:'Un abrazo 🤗',question:'Pregunta diaria 💭',album:'Álbum de recuerdos 🔗',capsule:'Cápsula del tiempo ⏳',invite:'Nuestra invitación 💑',settings:'Personalizar 🎨'};let c=`<h2>${titles[f]}</h2>`;
+if(f==='notes'){c+=`<textarea id="noteText" placeholder="Escribí algo lindo..."></textarea><button class="btn" onclick="addNote()">Guardar nota</button><div>${notes.map((x,i)=>`<div class="item">${escapeHtml(x)}<div class="row"><button class="btn alt" onclick="reactNote(${i})">❤️ ${notes[i+'_likes']||0}</button><button class="btn ghost" onclick="delNote(${i})">Borrar</button></div></div>`).join('')}</div>`}
+if(f==='dates'){c+=`<label>Fecha en que comenzaron</label><input type="date" id="startInput" value="${startDate}"><button class="btn" onclick="startDate=$('startInput').value;localStorage.setItem('lovely_start',startDate);updateStats();closeModal()">Guardar fecha</button>`}
+if(f==='dreams'){c+=`<input id="planText" placeholder="Un sueño o plan que quieran cumplir"><button class="btn" onclick="addPlan()">Agregar</button>${plans.map(p=>`<div class="item">${escapeHtml(p)}</div>`).join('')}`}
+if(f==='random'){c+=`<p>Agreguen ideas a Planes y sueños y dejen que Lovely elija.</p><button class="btn" onclick="pickPlan()">Elegir por nosotros</button><p id="picked"></p>`}
+if(f==='memory'){c+=`<p>Encontrá las parejas de símbolos.</p><div class="memory" id="memoryGrid"></div><p id="memoryStatus"></p>`}
+if(f==='moods'){c+=`<p>¿Cómo te sentís hoy?</p><div class="row">${['🥰','😊','😴','🥺','😔','🤩'].map(e=>`<button class="btn alt" onclick="setMood('${e}')">${e}</button>`).join('')}</div>`}
+if(f==='hugs'){c+=`<p>Mandale un abrazo virtual a tu persona favorita.</p><button class="btn" onclick="alert('¡Un abrazo enorme enviado! 🤗')">Enviar abrazo 🤗</button>`}
+if(f==='question'){c+=`<p><b>Si pudiéramos viajar mañana a cualquier lugar, ¿a dónde iríamos y por qué?</b></p><textarea placeholder="Escriban sus respuestas..."></textarea>`}
+if(f==='album'){c+=`<p>Guardá enlaces a fotos, videos o canciones que les recuerden algo.</p><input id="linkInput" placeholder="https://..."><button class="btn" onclick="addLink()">Guardar enlace</button><div id="links"></div>`}
+if(f==='capsule'){c+=`<p>Escriban un mensaje para su yo del futuro.</p><textarea id="capsuleText" placeholder="Queridos nosotros del futuro..."></textarea><label>Fecha para abrir</label><input id="capsuleDate" type="date"><button class="btn" onclick="saveCapsule()">Guardar cápsula</button><p id="capsuleResult"></p>`}
+if(f==='invite'){c+=`<p>Cuando conectemos Firebase, acá se generará un código privado para invitar a tu pareja.</p><div class="item"><b>Tu sala todavía no está creada.</b><br><small>La invitación real se habilitará al conectar Firebase.</small></div>`}
+if(f==='settings'){c+=`<p>Elegí cómo se ve Lovely.</p><button class="btn alt" onclick="toggleTheme()">Cambiar tema claro/oscuro</button>`}
+openModal(c);if(f==='memory')startMemory();if(f==='album')renderLinks()}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addNote(){let v=$('noteText').value.trim();if(v){notes.unshift(v);save();closeModal();openFeature('notes');updateStats()}}
+function delNote(i){notes.splice(i,1);save();openFeature('notes');updateStats()}
+function reactNote(i){notes[i+'_likes']=(notes[i+'_likes']||0)+1;save();openFeature('notes')}
+function addPlan(){let v=$('planText').value.trim();if(v){plans.push(v);save();openFeature('dreams')}}
+function pickPlan(){$('picked').textContent=plans.length?plans[Math.floor(Math.random()*plans.length)]:'Primero agreguen ideas en Planes y sueños.'}
+function setMood(e){$('mood').textContent=e;closeModal()}
+function addLink(){let v=$('linkInput').value.trim();if(!v)return;let a=JSON.parse(localStorage.getItem('lovely_links')||'[]');a.push(v);localStorage.setItem('lovely_links',JSON.stringify(a));renderLinks()}
+function renderLinks(){let a=JSON.parse(localStorage.getItem('lovely_links')||'[]');$('links').innerHTML=a.map(v=>`<div class="item"><a href="${escapeHtml(v)}" target="_blank" rel="noopener">${escapeHtml(v)}</a></div>`).join('')}
+function saveCapsule(){let d=$('capsuleDate').value,t=$('capsuleText').value;if(!d||!t){alert('Completá el mensaje y la fecha.');return}localStorage.setItem('lovely_capsule',JSON.stringify({date:d,text:t}));$('capsuleResult').textContent='¡Cápsula guardada en este dispositivo!'}
+function startMemory(){let vals=['💖','🌙','🌷','🍓','🧸','✨','💌','🦋'];let deck=[...vals,...vals].sort(()=>Math.random()-.5),first=null,lock=false,found=0;$('memoryGrid').innerHTML=deck.map((v,i)=>`<button data-v="${v}" onclick="flip(this)"></button>`).join('');window._mem={first,lock,found};window.flip=function(el){let s=window._mem;if(s.lock||el.textContent||el.dataset.done)return;el.textContent=el.dataset.v;if(!s.first){s.first=el;return}s.lock=true;if(s.first.dataset.v===el.dataset.v){s.first.dataset.done='1';el.dataset.done='1';s.found+=2;s.first=null;s.lock=false;$('memoryStatus').textContent=s.found===16?'¡Lo lograron! ❤️':`Parejas: ${s.found/2}/8`}else{let a=s.first;s.first=null;setTimeout(()=>{a.textContent='';el.textContent='';s.lock=false},700)}}}
+function toggleTheme(){document.body.classList.toggle('dark')}
+$('connection').textContent='Vista previa local';
+</script>
+</body>
+</html>
